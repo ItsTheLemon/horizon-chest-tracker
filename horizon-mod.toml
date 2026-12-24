@@ -1,0 +1,164 @@
+id = "chesttracker"
+name = "Chest Tracker"
+version = "2.8.4"
+authors = ["JackFred (original)", "ItsTheLemon (Horizon port)"]
+license = "LGPL-3.0-only"
+api = "0.2"
+side = "client"
+capabilities = ["registries"]
+namespaces = ["whereisit", "chesttracker_yacl"]
+description = "Remembers what is in your containers and shows you where an item is. Unofficial Horizon port of Chest Tracker by JackFred, https://github.com/JackFred2/ChestTracker."
+credits = "Original mod: Chest Tracker by JackFred, https://modrinth.com/mod/chest-tracker"
+homepage = "https://github.com/ItsTheLemon/horizon-chest-tracker"
+
+[dependencies]
+jade = { version = "^26.3", optional = true }
+
+[native]
+game = "26.4.1"
+horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[[native.module]]
+id = "tick"
+file = "crates/horizon-client/src/game/native_hooks/client_tick_post.rs"
+name = "chesttracker_tick"
+source = "src/game/tick.rs"
+
+# `SearchRequestPopulatorDefaults`: the recipe book's items in a slot.
+[[native.module]]
+id = "ghosts"
+file = "crates/horizon-client/src/game/items/recipe_book.rs"
+name = "chesttracker_ghosts"
+source = "src/game/ghosts.rs"
+
+# `NameRenderer.renderLabel`: styled text through walls on its own ground.
+[[native.module]]
+id = "label"
+file = "crates/horizon-client/src/game/modding/native_custom_geometry.rs"
+name = "chesttracker_label"
+source = "src/game/label.rs"
+
+# `ItemListWidget`'s tooltip.
+[[native.module]]
+id = "tooltip"
+file = "crates/horizon-client/src/game/blocks/stations/tooltip.rs"
+name = "chesttracker_tooltip"
+source = "src/game/tooltip.rs"
+
+[[native.module]]
+id = "tooltip_door"
+file = "crates/horizon-client/src/game/blocks/stations.rs"
+name = "chesttracker_tooltip_door"
+source = "src/game/tooltip_door.rs"
+
+# JackFredLib's toasts.
+[[native.module]]
+id = "toast"
+file = "crates/horizon-client/src/game/native_hooks/client_toasts.rs"
+name = "chesttracker_toast"
+source = "src/game/toast.rs"
+
+# `ScoreboardUtils`.
+[[native.module]]
+id = "sidebar_rows"
+file = "crates/horizon-client/src/game/interface/scoreboard/mod.rs"
+name = "chesttracker_sidebar_rows"
+source = "src/game/sidebar.rs"
+
+[[native.mixin]]
+id = "client_tick"
+target = "horizon_client::game::native_hooks::client_tick_post::Game<'_>::native_client_tick_post"
+kind = "HEAD"
+helper = "src/mixin/client_tick.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+[[native.mixin]]
+id = "sidebar"
+target = "horizon_client::game::scoreboard::Game<'_>::draw_scoreboard"
+kind = "HEAD"
+helper = "src/mixin/sidebar.rs"
+bindings = [{ name = "game", ty = "&Game<'_>", value = "self" }]
+
+[[native.mixin]]
+id = "show_toasts"
+target = "horizon_client::game::native_hooks::client_toasts::ModToasts::show"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/show_toasts.rs"
+bindings = [
+    { name = "toasts", ty = "&mut ModToasts", value = "&mut *self" },
+    { name = "multiplier", ty = "f64", value = "multiplier" },
+    { name = "atlas", ty = "&HudAtlas", value = "atlas" },
+    { name = "batch", ty = "&mut HudBatch", value = "&mut *batch" },
+    { name = "hidden", ty = "bool", value = "hidden" },
+]
+
+[[native.mixin]]
+id = "world_text"
+target = "horizon_client::game::native_custom_geometry::Game<'_>::native_world_draw_text"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/world_text.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "self" },
+    { name = "draw", ty = "&mut horizon_client::world_geometry::WorldGeometry", value = "&mut *draw" },
+    { name = "text", ty = "&mod_api::WorldText", value = "text" },
+]
+
+[[native.mixin]]
+id = "item_tooltip"
+target = "horizon_client::game::hud::Game<'_>::hud_layers_into"
+kind = "RETURN"
+helper = "src/mixin/item_tooltip.rs"
+bindings = [
+    { name = "value", ty = "()", value = "$value" },
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "batch", ty = "&mut horizon_client::hud::HudBatch", value = "&mut *batch" },
+]
+
+# `ScreenMixin`: the name given to a container.
+[[native.mixin]]
+id = "menu_title"
+target = "horizon_client::game::remote::screens::Game<'_>::remote_menu_title_body"
+kind = "RETURN"
+helper = "src/mixin/menu_title.rs"
+bindings = [{ name = "value", ty = "Option<horizon_client::text::Text>", value = "$value" }]
+
+# Chests, barrels, ender chests and chest minecarts title themselves.
+[[native.mixin]]
+id = "chest_title"
+target = "horizon_client::game::storage::Game<'_>::chest_title"
+kind = "RETURN"
+helper = "src/mixin/chest_title.rs"
+bindings = [{ name = "value", ty = "Text", value = "$value" }]
+
+# The mod's page in Options > Mods is its own screen; closing a screen goes to the one below it.
+[[native.mixin]]
+id = "open_config"
+target = "horizon_client::game::native_hooks::Game<'_>::native_settings_refresh"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/open_config.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "i", ty = "usize", value = "i" },
+]
+
+[[native.mixin]]
+id = "close_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::close_mod_screen"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixin/close_screen.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+[[native.mixin]]
+id = "pauses_game"
+target = "horizon_client::game::pointer_capture::Game<'_>::pauses_game"
+kind = "RETURN"
+helper = "src/mixin/pauses_game.rs"
+bindings = [
+    { name = "value", ty = "bool", value = "$value" },
+    { name = "game", ty = "&Game<'_>", value = "self" },
+]
