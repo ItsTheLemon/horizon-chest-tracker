@@ -1,6 +1,6 @@
 id = "chesttracker"
 name = "Chest Tracker"
-version = "2.8.4"
+version = "2.8.4-26.3"
 authors = ["JackFred (original)", "ItsTheLemon (Horizon port)"]
 license = "LGPL-3.0-only"
 api = "0.2"
@@ -15,8 +15,8 @@ homepage = "https://github.com/ItsTheLemon/horizon-chest-tracker"
 jade = { version = "^26.3", optional = true }
 
 [native]
-game = "26.4.1"
-horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+game = "26.3"
+horizon = "c666da0ce8ba97d5542e9d321d40f9df10455e29"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
 
 [[native.module]]
