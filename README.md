@@ -8,7 +8,7 @@ A port of the Fabric mod [Chest Tracker](https://modrinth.com/mod/chest-tracker)
 
 **This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed under [Differences from the Fabric mod](#differences-from-the-fabric-mod).
 
-![Everything in the chests you opened, in one list](screenshots/list.jpg)
+![Everything from the chests you opened, in one list you can search](screenshots/search.gif)
 
 ## Download
 
@@ -50,6 +50,12 @@ Chest Tracker remembers what was in each container you open. Press the grave key
 ## Screenshots
 
 Taken in game with this port, on Minecraft 26.4.1.
+
+![All items from three containers](screenshots/list.jpg)
+*All items from three containers*
+
+![Searching for golden](screenshots/found.jpg)
+*Searching for golden*
 
 ![A barrel with Chest Tracker's buttons](screenshots/barrel.jpg)
 *A barrel with Chest Tracker's buttons*
