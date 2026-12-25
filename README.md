@@ -14,6 +14,7 @@ A port of the Fabric mod [Chest Tracker](https://modrinth.com/mod/chest-tracker)
 
 | Minecraft | Made for | Release | File |
 | --- | --- | --- | --- |
+| **26.4.1** | Horizon Nightly 2026-12-25 (`0342a42`) | [2.8.4-h1](https://github.com/ItsTheLemon/horizon-chest-tracker/releases/tag/v2.8.4-h1) | [chesttracker-2.8.4-h1.hmod](https://github.com/ItsTheLemon/horizon-chest-tracker/releases/download/v2.8.4-h1/chesttracker-2.8.4-h1.hmod) |
 | **26.4.1** | Horizon Nightly 2026-12-24 (`ee172b7`) | [2.8.4](https://github.com/ItsTheLemon/horizon-chest-tracker/releases/tag/v2.8.4) | [chesttracker-2.8.4.hmod](https://github.com/ItsTheLemon/horizon-chest-tracker/releases/download/v2.8.4/chesttracker-2.8.4.hmod) |
 | **26.3** | Horizon Nightly 2026-12-20 (`c666da0`) | [2.8.4-26.3](https://github.com/ItsTheLemon/horizon-chest-tracker/releases/tag/v2.8.4-26.3) | [chesttracker-2.8.4-26.3.hmod](https://github.com/ItsTheLemon/horizon-chest-tracker/releases/download/v2.8.4-26.3/chesttracker-2.8.4-26.3.hmod) |
 
